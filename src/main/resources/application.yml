@@ -1,0 +1,33 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: ridemitra-kyc-api
+  config:
+    # Local, git-ignored file for Cashfree keys and other secrets
+    import: optional:file:./config/secrets.properties
+  datasource:
+    # File-based H2 by default. For MySQL set DB_URL, DB_USER, DB_PASSWORD.
+    url: ${DB_URL:jdbc:h2:file:./data/kyc}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+kyc:
+  # mock | sandbox | production
+  mode: ${KYC_MODE:mock}
+  # Same value as JWT_SECRET in the main RideMitra backend. Required in production.
+  jwt-secret: ${JWT_SECRET:}
+  # Where DigiLocker sends the browser after consent
+  redirect-url: ${KYC_REDIRECT_URL:https://www.cashfree.com}
+  # Mock mode only: treat every DigiLocker request as approved (for automated tests)
+  mock-auto-approve: ${KYC_MOCK_AUTO_APPROVE:false}
+  # Paid lookups allowed per user per hour (ignored in mock mode)
+  hourly-limit: 10
+  cashfree:
+    client-id: ${CASHFREE_CLIENT_ID:}
+    client-secret: ${CASHFREE_CLIENT_SECRET:}

@@ -1,0 +1,9 @@
+target/
+data/
+*.log
+.idea/
+*.iml
+.vscode/
+
+# Secrets: never commit
+config/secrets.properties
